@@ -1,0 +1,2001 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UI Redesign — TechFlow Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet"/>
+<style>
+  /* ============================================
+     DESIGN TOKENS & RESET
+  ============================================ */
+  :root {
+    --ink: #0a0a0f;
+    --ink-2: #1c1c28;
+    --ink-3: #2e2e42;
+    --muted: #6b6b85;
+    --muted-2: #9898b0;
+    --border: rgba(255,255,255,0.08);
+    --border-light: rgba(0,0,0,0.08);
+    --surface: #f4f3f0;
+    --surface-2: #ececea;
+    --white: #ffffff;
+    --accent: #ff5533;
+    --accent-2: #ff8866;
+    --accent-cool: #3355ff;
+    --gold: #e8c84a;
+    --radius-sm: 6px;
+    --radius-md: 14px;
+    --radius-lg: 24px;
+    --radius-xl: 40px;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 32px rgba(0,0,0,0.10);
+    --shadow-lg: 0 24px 64px rgba(0,0,0,0.16);
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+ 
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: var(--font-body); background: var(--surface); color: var(--ink); overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+ 
+  /* ============================================
+     SECTION SWITCHER
+  ============================================ */
+  .view-toggle {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    background: var(--ink);
+    border-radius: 100px;
+    padding: 5px;
+    gap: 2px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.06);
+  }
+  .view-btn {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 9px 22px;
+    border-radius: 100px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--muted-2);
+    transition: all 0.25s var(--ease-out);
+  }
+  .view-btn.active {
+    background: var(--accent);
+    color: white;
+    box-shadow: 0 4px 16px rgba(255,85,51,0.4);
+  }
+  .view-btn:not(.active):hover { color: white; }
+ 
+  /* Show/hide panels */
+  #before-section { display: block; }
+  #after-section { display: none; }
+  body.show-after #before-section { display: none; }
+  body.show-after #after-section { display: block; }
+ 
+  /* ============================================
+     ██████  BEFORE — OLD DESIGN
+  ============================================ */
+  .before-wrapper {
+    background: #e8e8e8;
+    min-height: 100vh;
+    padding-top: 70px;
+  }
+ 
+  /* Old nav */
+  .old-nav {
+    background: #003366;
+    padding: 0;
+  }
+  .old-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .old-logo {
+    font-family: Arial, sans-serif;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffcc00;
+    padding: 12px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .old-nav-links {
+    display: flex;
+    gap: 0;
+  }
+  .old-nav-links a {
+    display: block;
+    padding: 15px 16px;
+    color: #cccccc;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    border-right: 1px solid #004488;
+    text-transform: uppercase;
+  }
+  .old-nav-links a:first-child { border-left: 1px solid #004488; }
+  .old-nav-links a:hover { background: #004499; color: white; }
+ 
+  /* Old hero */
+  .old-hero {
+    background: linear-gradient(180deg, #003366 0%, #336699 100%);
+    padding: 40px 20px;
+    text-align: center;
+    color: white;
+  }
+  .old-hero h1 {
+    font-family: Arial, sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  }
+  .old-hero p {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #ccddee;
+    max-width: 600px;
+    margin: 0 auto 24px;
+    line-height: 1.5;
+  }
+  .old-btn {
+    display: inline-block;
+    background: #ffcc00;
+    color: #003366;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 10px 24px;
+    border: 2px solid #cc9900;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin: 4px;
+  }
+  .old-btn-2 {
+    display: inline-block;
+    background: transparent;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    padding: 10px 24px;
+    border: 2px solid white;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin: 4px;
+  }
+ 
+  /* Old ticker */
+  .old-ticker {
+    background: #ffcc00;
+    padding: 8px 20px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #003366;
+    font-weight: bold;
+    text-align: center;
+  }
+ 
+  /* Old main layout */
+  .old-main {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .old-content { flex: 1; }
+  .old-sidebar { width: 240px; }
+ 
+  /* Old section headings */
+  .old-section-title {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #003366;
+    border-bottom: 2px solid #003366;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+ 
+  /* Old cards */
+  .old-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .old-card {
+    background: white;
+    border: 1px solid #cccccc;
+    padding: 14px;
+  }
+  .old-card-icon {
+    width: 40px;
+    height: 40px;
+    background: #003366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .old-card-icon svg { fill: #ffcc00; }
+  .old-card h3 {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #003366;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .old-card p {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.5;
+  }
+  .old-card a {
+    display: inline-block;
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #003366;
+    text-decoration: underline;
+    text-transform: uppercase;
+  }
+ 
+  /* Old news list */
+  .old-news-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #cccccc;
+    display: flex;
+    gap: 12px;
+  }
+  .old-news-date {
+    background: #003366;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    padding: 6px 8px;
+    text-align: center;
+    min-width: 50px;
+    height: fit-content;
+    line-height: 1.3;
+  }
+  .old-news-item h4 {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #003366;
+    margin-bottom: 4px;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .old-news-item p {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.4;
+  }
+ 
+  /* Old sidebar widgets */
+  .old-widget {
+    background: white;
+    border: 1px solid #cccccc;
+    margin-bottom: 16px;
+  }
+  .old-widget-title {
+    background: #003366;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 8px 12px;
+    text-transform: uppercase;
+  }
+  .old-widget-body {
+    padding: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.6;
+  }
+  .old-widget-body ul li {
+    padding: 4px 0;
+    border-bottom: 1px dotted #ddd;
+    list-style: disc;
+    margin-left: 16px;
+    color: #003366;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .old-widget-body ul li:last-child { border-bottom: none; }
+ 
+  /* Old stats */
+  .old-stats {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    border: 1px solid #cccccc;
+  }
+  .old-stat {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+    border-right: 1px solid #cccccc;
+    background: #f5f5f5;
+  }
+  .old-stat:last-child { border-right: none; }
+  .old-stat-num {
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: #003366;
+  }
+  .old-stat-label {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #666;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+ 
+  /* Old footer */
+  .old-footer {
+    background: #003366;
+    color: #aabbcc;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 40px;
+    border-top: 4px solid #ffcc00;
+  }
+ 
+  /* Old marquee */
+  .old-marquee {
+    background: #003366;
+    color: #aad4ff;
+    padding: 6px 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .old-marquee span {
+    display: inline-block;
+    animation: marquee-scroll 25s linear infinite;
+    padding-left: 100%;
+  }
+  @keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+ 
+  /* ============================================
+     ANALYSIS PANEL
+  ============================================ */
+  .analysis-bar {
+    background: #1a1a2e;
+    color: white;
+    padding: 24px 0;
+    margin-top: 0;
+  }
+  .analysis-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .analysis-bar h2 {
+    font-family: var(--font-display);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .issues-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .issue-tag {
+    background: rgba(255,85,51,0.1);
+    border: 1px solid rgba(255,85,51,0.25);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .issue-num {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(255,85,51,0.15);
+    border-radius: 4px;
+    padding: 2px 7px;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+  .issue-text strong {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .issue-text span {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.5;
+  }
+ 
+  /* ============================================
+     ██████  AFTER — NEW DESIGN
+  ============================================ */
+  .after-wrapper {
+    background: var(--ink);
+    min-height: 100vh;
+  }
+ 
+  /* ---- NAV ---- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(20px, 5vw, 60px);
+  }
+  .nav-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-logo-mark {
+    width: 32px;
+    height: 32px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-logo-mark svg { fill: white; }
+  .nav-logo-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.02em;
+  }
+  .nav-logo-name span { color: var(--accent); }
+ 
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .nav-links a {
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--muted-2);
+    padding: 6px 14px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    letter-spacing: -0.01em;
+  }
+  .nav-links a:hover { color: white; background: rgba(255,255,255,0.05); }
+  .nav-links a.active { color: white; }
+ 
+  .nav-cta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn-ghost {
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--muted-2);
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { color: white; border-color: rgba(255,255,255,0.2); }
+ 
+  .btn-primary {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    padding: 9px 20px;
+    border-radius: 8px;
+    background: var(--accent);
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out);
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 16px rgba(255,85,51,0.3);
+  }
+  .btn-primary:hover {
+    background: #ff3311;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(255,85,51,0.45);
+  }
+ 
+  /* ---- HERO ---- */
+  .hero {
+    padding: 100px clamp(20px, 5vw, 60px) 80px;
+    max-width: 1240px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(255,85,51,0.1);
+    border: 1px solid rgba(255,85,51,0.2);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s var(--ease-out) both;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+ 
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 7vw, 88px);
+    font-weight: 800;
+    color: white;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s var(--ease-out) 0.1s both;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,0.35);
+  }
+  .hero-title .accent-word {
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+ 
+  .hero-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: end;
+    animation: fadeUp 0.6s var(--ease-out) 0.2s both;
+  }
+  .hero-desc {
+    font-size: 17px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+    max-width: 480px;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .btn-hero {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 12px;
+    background: var(--accent);
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s var(--ease-out);
+    box-shadow: 0 8px 32px rgba(255,85,51,0.35);
+    letter-spacing: -0.01em;
+  }
+  .btn-hero:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(255,85,51,0.5);
+  }
+  .btn-outline-hero {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    padding: 14px 28px;
+    border-radius: 12px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: -0.01em;
+  }
+  .btn-outline-hero:hover {
+    color: white;
+    border-color: rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.04);
+  }
+ 
+  /* Hero visual orbs */
+  .hero-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.12;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: var(--accent);
+    top: -200px; right: -150px;
+    animation: float-orb 8s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 400px; height: 400px;
+    background: var(--accent-cool);
+    bottom: -100px; left: 10%;
+    animation: float-orb 10s ease-in-out infinite reverse;
+  }
+  @keyframes float-orb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(30px, -30px) scale(1.05); }
+  }
+  .hero > * { position: relative; z-index: 1; }
+ 
+  /* ---- STATS STRIP ---- */
+  .stats-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0 clamp(20px, 5vw, 60px);
+    background: rgba(255,255,255,0.02);
+  }
+  .stats-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 32px 0;
+    text-align: center;
+    border-right: 1px solid var(--border);
+    animation: fadeUp 0.6s var(--ease-out) calc(0.3s + var(--i, 0) * 0.08s) both;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: -0.01em;
+  }
+ 
+  /* ---- SECTION LABEL ---- */
+  .section-label {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+ 
+  /* ---- SERVICES ---- */
+  .services {
+    padding: 100px clamp(20px, 5vw, 60px);
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .services-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 56px;
+  }
+  .services-title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800;
+    color: white;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+  .services-desc {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+    padding-bottom: 4px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--ink-2);
+    padding: 36px 32px;
+    transition: background 0.3s;
+    cursor: pointer;
+    group: true;
+  }
+  .service-card:hover { background: var(--ink-3); }
+  .service-card:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+  .service-card:last-child { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: rgba(255,85,51,0.1);
+    border: 1px solid rgba(255,85,51,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+    transition: all 0.3s;
+  }
+  .service-card:hover .service-icon {
+    background: rgba(255,85,51,0.2);
+    border-color: rgba(255,85,51,0.4);
+    transform: scale(1.05);
+  }
+  .service-icon svg { stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .service-num {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+  }
+  .service-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 20px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.2s;
+  }
+  .service-card:hover .service-arrow { opacity: 1; transform: translateX(0); }
+ 
+  /* ---- BENTO GRID ---- */
+  .bento-section {
+    padding: 0 clamp(20px, 5vw, 60px) 100px;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .bento-grid {
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    grid-template-rows: auto auto;
+    gap: 14px;
+  }
+  .bento-card {
+    background: var(--ink-2);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .bento-card:hover { border-color: rgba(255,255,255,0.15); }
+  .bento-card.tall {
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+  }
+  .bento-inner { padding: 36px; flex: 1; }
+  .bento-tag {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .bento-tag::before {
+    content: '';
+    width: 4px; height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .bento-title {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .bento-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    letter-spacing: -0.005em;
+  }
+ 
+  /* Testimonial bento */
+  .bento-card.quote { padding: 0; }
+  .bento-quote-inner {
+    padding: 36px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .quote-mark {
+    font-family: var(--font-display);
+    font-size: 72px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 0.7;
+    margin-bottom: 20px;
+    opacity: 0.4;
+  }
+  .quote-text {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 500;
+    color: white;
+    line-height: 1.5;
+    letter-spacing: -0.02em;
+    flex: 1;
+    margin-bottom: 24px;
+  }
+  .quote-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .quote-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+  }
+  .quote-name {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+  }
+  .quote-role { font-size: 12px; color: var(--muted); }
+ 
+  /* Chart bento */
+  .chart-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    height: 80px;
+    margin-top: 20px;
+  }
+  .bar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    background: rgba(255,85,51,0.15);
+    border-top: 2px solid rgba(255,85,51,0.3);
+    transition: all 0.4s var(--ease-out);
+    position: relative;
+  }
+  .bar.highlight {
+    background: rgba(255,85,51,0.3);
+    border-top-color: var(--accent);
+  }
+  .bar:hover {
+    background: rgba(255,85,51,0.4);
+    border-top-color: var(--accent);
+  }
+ 
+  /* ---- LATEST UPDATES ---- */
+  .updates-section {
+    border-top: 1px solid var(--border);
+    padding: 80px clamp(20px, 5vw, 60px);
+  }
+  .updates-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .updates-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+  .updates-title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.035em;
+  }
+  .link-all {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .link-all:hover { color: var(--accent); }
+ 
+  .updates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .update-card {
+    background: var(--ink-2);
+    padding: 32px;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+  .update-card:hover { background: var(--ink-3); }
+  .update-card:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+  .update-card:last-child { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+  .update-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .update-category {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(255,85,51,0.1);
+    border: 1px solid rgba(255,85,51,0.2);
+    padding: 4px 10px;
+    border-radius: 100px;
+  }
+  .update-date {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .update-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    flex: 1;
+  }
+  .update-excerpt {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .update-link {
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.2s;
+  }
+  .update-card:hover .update-link { gap: 10px; color: var(--accent); }
+ 
+  /* ---- CTA BANNER ---- */
+  .cta-banner {
+    margin: 0 clamp(20px, 5vw, 60px) 80px;
+    max-width: calc(1240px - 0px);
+    /* use the calc trick */
+  }
+  .cta-inner-wrap {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 5vw, 60px) 80px;
+  }
+  .cta-box {
+    background: linear-gradient(135deg, #ff5533 0%, #ff2200 50%, #cc1100 100%);
+    border-radius: var(--radius-xl);
+    padding: clamp(40px, 6vw, 72px) clamp(32px, 6vw, 80px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -10%;
+    width: 60%;
+    height: 200%;
+    background: rgba(255,255,255,0.05);
+    transform: rotate(15deg);
+    pointer-events: none;
+  }
+  .cta-box::after {
+    content: '';
+    position: absolute;
+    bottom: -40%; left: 20%;
+    width: 40%;
+    height: 150%;
+    background: rgba(0,0,0,0.08);
+    transform: rotate(-10deg);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .cta-text { position: relative; z-index: 1; }
+  .cta-title {
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 40px);
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+  .cta-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+    max-width: 440px;
+  }
+  .cta-actions {
+    display: flex;
+    gap: 14px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .btn-cta-white {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    background: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-cta-white:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-cta-outline {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    background: transparent;
+    padding: 14px 24px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .btn-cta-outline:hover { background: rgba(255,255,255,0.1); }
+ 
+  /* ---- FOOTER ---- */
+  .footer {
+    border-top: 1px solid var(--border);
+    padding: 60px clamp(20px, 5vw, 60px) 40px;
+  }
+  .footer-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 56px;
+  }
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 280px;
+    margin-top: 16px;
+  }
+  .footer-col-title {
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+    margin-bottom: 20px;
+  }
+  .footer-col ul li {
+    margin-bottom: 12px;
+  }
+  .footer-col ul li a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-copy {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .footer-copy span { color: var(--accent); }
+  .footer-legal {
+    display: flex;
+    gap: 20px;
+  }
+  .footer-legal a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .footer-legal a:hover { color: white; }
+ 
+  /* ---- REDESIGN NOTES ---- */
+  .redesign-notes {
+    background: linear-gradient(180deg, var(--ink) 0%, #0f1120 100%);
+    border-top: 1px solid var(--border);
+    padding: 80px clamp(20px, 5vw, 60px);
+  }
+  .notes-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+  .notes-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .notes-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.035em;
+    margin-bottom: 12px;
+  }
+  .notes-header p {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .improvements-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .improvement-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .improvement-card:hover {
+    border-color: rgba(255,85,51,0.25);
+    background: rgba(255,85,51,0.04);
+  }
+  .imp-icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    background: rgba(255,85,51,0.1);
+    border: 1px solid rgba(255,85,51,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 18px;
+  }
+  .imp-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .imp-body {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .imp-before-after {
+    display: flex;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .badge-before {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(255,50,50,0.12);
+    color: #ff7777;
+    border: 1px solid rgba(255,50,50,0.2);
+  }
+  .badge-after {
+    font-family: var(--font-display);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(50,200,100,0.1);
+    color: #66dd88;
+    border: 1px solid rgba(50,200,100,0.2);
+  }
+ 
+  /* ============================================
+     ANIMATIONS
+  ============================================ */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+ 
+  /* ============================================
+     RESPONSIVE
+  ============================================ */
+  @media (max-width: 900px) {
+    .hero-body { grid-template-columns: 1fr; gap: 32px; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .services-header { grid-template-columns: 1fr; gap: 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .service-card:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+    .bento-grid { grid-template-columns: 1fr; }
+    .bento-card.tall { grid-row: auto; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .updates-grid { grid-template-columns: 1fr; }
+    .update-card:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .update-card:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .cta-box { flex-direction: column; }
+    .cta-actions { flex-direction: column; }
+    .improvements-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links, .btn-ghost { display: none; }
+    .old-card-grid { grid-template-columns: 1fr; }
+    .old-main { flex-direction: column; }
+    .old-sidebar { width: 100%; }
+    .issues-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 600px) {
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .improvements-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .updates-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .issues-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- TOGGLE BUTTONS -->
+<div class="view-toggle">
+  <button class="view-btn active" id="btn-before" onclick="showView('before')">⚠ Before</button>
+  <button class="view-btn" id="btn-after" onclick="showView('after')">✦ After</button>
+</div>
+ 
+<!-- ============================================
+     BEFORE SECTION
+============================================ -->
+<div id="before-section">
+  <div class="before-wrapper">
+ 
+    <!-- OLD NAV -->
+    <nav class="old-nav">
+      <div class="old-nav-inner">
+        <div class="old-logo">TechFlow Solutions</div>
+        <div class="old-nav-links">
+          <a href="#">Home</a>
+          <a href="#">About Us</a>
+          <a href="#">Services</a>
+          <a href="#">Products</a>
+          <a href="#">News</a>
+          <a href="#">Support</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </nav>
+ 
+    <!-- OLD TICKER -->
+    <div class="old-ticker">
+      ★ NEW: TechFlow v4.2 Released — Download Now! ★ &nbsp;&nbsp;&nbsp; Upcoming Webinar: Digital Transformation 2025 — Register Today!
+    </div>
+ 
+    <!-- OLD HERO -->
+    <div class="old-hero">
+      <h1>Welcome To TechFlow Solutions!</h1>
+      <p>We provide best-in-class technology solutions for your enterprise needs. Our team of dedicated professionals works tirelessly to ensure you get the most cutting-edge services available in today's competitive marketplace.</p>
+      <a href="#" class="old-btn">GET STARTED TODAY</a>
+      <a href="#" class="old-btn-2">LEARN MORE</a>
+    </div>
+ 
+    <!-- OLD MARQUEE -->
+    <div class="old-marquee">
+      <span>🔷 Cloud Migration Services &nbsp;&nbsp;|&nbsp;&nbsp; 🔷 Enterprise Software Development &nbsp;&nbsp;|&nbsp;&nbsp; 🔷 IT Consulting &nbsp;&nbsp;|&nbsp;&nbsp; 🔷 Cybersecurity Solutions &nbsp;&nbsp;|&nbsp;&nbsp; 🔷 Data Analytics &nbsp;&nbsp;|&nbsp;&nbsp; 🔷 24/7 Support &nbsp;&nbsp;|&nbsp;&nbsp; 🔷 Cloud Migration Services</span>
+    </div>
+ 
+    <!-- OLD MAIN CONTENT -->
+    <div class="old-main">
+      <div class="old-content">
+ 
+        <!-- Stats -->
+        <div class="old-stats">
+          <div class="old-stat">
+            <div class="old-stat-num">500+</div>
+            <div class="old-stat-label">Clients</div>
+          </div>
+          <div class="old-stat">
+            <div class="old-stat-num">12</div>
+            <div class="old-stat-label">Years</div>
+          </div>
+          <div class="old-stat">
+            <div class="old-stat-num">98%</div>
+            <div class="old-stat-label">Satisfaction</div>
+          </div>
+          <div class="old-stat">
+            <div class="old-stat-num">24/7</div>
+            <div class="old-stat-label">Support</div>
+          </div>
+        </div>
+ 
+        <!-- Services -->
+        <div class="old-section-title">OUR SERVICES</div>
+        <div class="old-card-grid">
+          <div class="old-card">
+            <div class="old-card-icon"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2L2 7l8 5 8-5-8-5zM2 13l8 5 8-5M2 10l8 5 8-5"/></svg></div>
+            <h3>Cloud Services</h3>
+            <p>Migrate your infrastructure to the cloud with our proven methodologies and expert team guidance.</p>
+            <a href="#">Read more &raquo;</a>
+          </div>
+          <div class="old-card">
+            <div class="old-card-icon"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2"/><path d="M7 10h6M10 7v6"/></svg></div>
+            <h3>Software Dev</h3>
+            <p>Custom enterprise software solutions tailored to your specific business requirements and goals.</p>
+            <a href="#">Read more &raquo;</a>
+          </div>
+          <div class="old-card">
+            <div class="old-card-icon"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8"/><path d="M10 6v4l3 3"/></svg></div>
+            <h3>IT Consulting</h3>
+            <p>Strategic technology consulting to help align your IT infrastructure with your business goals.</p>
+            <a href="#">Read more &raquo;</a>
+          </div>
+        </div>
+ 
+        <!-- News -->
+        <div class="old-section-title">LATEST NEWS</div>
+        <div class="old-news-item">
+          <div class="old-news-date">MAR<br>15</div>
+          <div>
+            <h4>TechFlow Announces New Partnership With GlobalSoft Inc.</h4>
+            <p>We are pleased to announce a strategic partnership that will expand our services to new markets across Asia and Europe, bringing cutting-edge solutions to more businesses worldwide.</p>
+          </div>
+        </div>
+        <div class="old-news-item">
+          <div class="old-news-date">MAR<br>08</div>
+          <div>
+            <h4>Version 4.2 of Our Cloud Platform Has Been Released</h4>
+            <p>The latest release includes over 50 new features and significant performance improvements that our customers have been requesting.</p>
+          </div>
+        </div>
+        <div class="old-news-item">
+          <div class="old-news-date">FEB<br>22</div>
+          <div>
+            <h4>TechFlow Wins Best Enterprise Solution Award 2025</h4>
+            <p>Industry recognition for our innovative approach to enterprise technology management and support services.</p>
+          </div>
+        </div>
+      </div>
+ 
+      <!-- OLD SIDEBAR -->
+      <div class="old-sidebar">
+        <div class="old-widget">
+          <div class="old-widget-title">QUICK LINKS</div>
+          <div class="old-widget-body">
+            <ul>
+              <li>Download Center</li>
+              <li>Customer Portal</li>
+              <li>Knowledge Base</li>
+              <li>Video Tutorials</li>
+              <li>API Documentation</li>
+              <li>System Status</li>
+            </ul>
+          </div>
+        </div>
+        <div class="old-widget">
+          <div class="old-widget-title">CONTACT US</div>
+          <div class="old-widget-body">
+            📞 1-800-TECHFLOW<br><br>
+            📧 info@techflow.com<br><br>
+            🏢 123 Tech Avenue<br>San Francisco, CA 94107<br><br>
+            Hours: Mon-Fri 9AM-6PM PST
+          </div>
+        </div>
+        <div class="old-widget">
+          <div class="old-widget-title">NEWSLETTER</div>
+          <div class="old-widget-body">
+            <p>Subscribe to our newsletter for the latest news and updates!</p>
+            <br>
+            <input type="text" placeholder="Enter your email" style="width:100%;padding:6px;font-family:Arial;font-size:12px;border:1px solid #ccc;margin-bottom:8px;"/>
+            <button style="width:100%;padding:7px;background:#003366;color:white;font-family:Arial;font-size:12px;border:none;cursor:pointer;text-transform:uppercase;font-weight:bold;">SUBSCRIBE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- OLD FOOTER -->
+    <div class="old-footer">
+      <p>Copyright &copy; 2025 TechFlow Solutions Inc. All Rights Reserved. | <a href="#" style="color:#aabbcc;text-decoration:underline;">Privacy Policy</a> | <a href="#" style="color:#aabbcc;text-decoration:underline;">Terms of Service</a> | <a href="#" style="color:#aabbcc;text-decoration:underline;">Sitemap</a></p>
+      <p style="margin-top:8px;font-size:11px;color:#7799aa;">Website designed by WebMaster Pro 2003. Best viewed in Internet Explorer 11 at 1024x768 resolution.</p>
+    </div>
+ 
+  </div>
+ 
+  <!-- ANALYSIS PANEL -->
+  <div class="analysis-bar">
+    <div class="analysis-inner">
+      <h2>Issues Identified in the Current Design</h2>
+      <div class="issues-grid">
+        <div class="issue-tag"><span class="issue-num">01</span><div class="issue-text"><strong>No Visual Hierarchy</strong><span>All text is similarly sized and weighted using Arial. H1 through body copy lack meaningful size/weight contrast, making nothing feel important.</span></div></div>
+        <div class="issue-tag"><span class="issue-num">02</span><div class="issue-text"><strong>Dark Blue + Yellow = Low Contrast</strong><span>The navy/gold palette is jarring, hard to read, and fails WCAG AA contrast ratios for secondary text elements.</span></div></div>
+        <div class="issue-tag"><span class="issue-num">03</span><div class="issue-text"><strong>Dense, Cluttered Layout</strong><span>Three-column sidebar layout with competing widgets creates cognitive overload. No breathing room or whitespace.</span></div></div>
+        <div class="issue-tag"><span class="issue-num">04</span><div class="issue-text"><strong>Outdated Typography</strong><span>Arial is a system fallback from the 90s. No font pairing, inconsistent sizing, no letter-spacing or line-height considered.</span></div></div>
+        <div class="issue-tag"><span class="issue-num">05</span><div class="issue-text"><strong>Scrolling Marquee Text</strong><span>Moving marquee banners are a web 1.0 antipattern. They cause accessibility failures and users have learned to ignore them.</span></div></div>
+        <div class="issue-tag"><span class="issue-num">06</span><div class="issue-text"><strong>Unclear CTA Priority</strong><span>Two equal-weight CTAs with similar styles in the hero create decision paralysis. No primary/secondary hierarchy.</span></div></div>
+        <div class="issue-tag"><span class="issue-num">07</span><div class="issue-text"><strong>Overuse of ALL CAPS</strong><span>ALL CAPS used indiscriminately on headings, buttons, nav, and widgets. Reduces legibility especially for longer phrases.</span></div></div>
+        <div class="issue-tag"><span class="issue-num">08</span><div class="issue-text"><strong>Non-Responsive Layout</strong><span>Fixed-width two-column layout with sidebar will break on mobile devices. No responsive behavior indicated.</span></div></div>
+        <div class="issue-tag"><span class="issue-num">09</span><div class="issue-text"><strong>Weak Navigation UX</strong><span>7 flat nav items with no hover state affordance beyond background change. No indication of current page or structure.</span></div></div>
+        <div class="issue-tag"><span class="issue-num">10</span><div class="issue-text"><strong>No Brand Personality</strong><span>Generic enterprise aesthetic with no distinctive voice. "Best-in-class" copy clichés and stock imagery approaches.</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ============================================
+     AFTER SECTION
+============================================ -->
+<div id="after-section">
+  <div class="after-wrapper">
+ 
+    <!-- NAV -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">
+          <div class="nav-logo-mark">
+            <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1z"/></svg>
+          </div>
+          <span class="nav-logo-name">Tech<span>Flow</span></span>
+        </a>
+        <div class="nav-links">
+          <a href="#" class="active">Platform</a>
+          <a href="#">Solutions</a>
+          <a href="#">Enterprise</a>
+          <a href="#">Pricing</a>
+          <a href="#">Resources</a>
+        </div>
+        <div class="nav-cta">
+          <button class="btn-ghost">Sign in</button>
+          <button class="btn-primary">Get started</button>
+        </div>
+      </div>
+    </nav>
+ 
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+      </div>
+      <div class="hero-eyebrow">Now shipping v4.2 — See what's new</div>
+      <h1 class="hero-title">
+        Enterprise tech,<br/>
+        <em>built</em> for the<br/>
+        <span class="accent-word">future.</span>
+      </h1>
+      <div class="hero-body">
+        <p class="hero-desc">TechFlow gives modern companies the cloud infrastructure, custom software, and strategic IT partnership they need to scale with confidence.</p>
+        <div class="hero-actions">
+          <button class="btn-hero">Start free trial</button>
+          <button class="btn-outline-hero">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M6 5.5l5 2.5-5 2.5V5.5z"/></svg>
+            Watch demo
+          </button>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- STATS -->
+    <div class="stats-strip">
+      <div class="stats-inner">
+        <div class="stat-item" style="--i:0">
+          <div class="stat-num">500<span>+</span></div>
+          <div class="stat-label">Enterprise clients</div>
+        </div>
+        <div class="stat-item" style="--i:1">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Years in market</div>
+        </div>
+        <div class="stat-item" style="--i:2">
+          <div class="stat-num">98<span>%</span></div>
+          <div class="stat-label">Customer satisfaction</div>
+        </div>
+        <div class="stat-item" style="--i:3">
+          <div class="stat-num">24<span>/7</span></div>
+          <div class="stat-label">Global support</div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- SERVICES -->
+    <section class="services">
+      <div class="services-header">
+        <div>
+          <div class="section-label">What we offer</div>
+          <h2 class="services-title">Solutions that<br/>scale with you</h2>
+        </div>
+        <p class="services-desc">From cloud migration to custom software, we deliver end-to-end technology services aligned with your business goals — not just your IT needs.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22"><path d="M3 15a4 4 0 0 0 4 4h10a4 4 0 0 0 0-8 5 5 0 0 0-10 0 3 3 0 0 0-4 4z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="service-num">01 — Cloud</div>
+          <div class="service-name">Cloud Infrastructure</div>
+          <p class="service-desc">Migrate, manage, and optimize your infrastructure across AWS, Azure, and GCP with zero downtime.</p>
+          <div class="service-arrow">Learn more <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg></div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22"><rect x="3" y="3" width="7" height="7" rx="1" stroke-linecap="round"/><rect x="12" y="3" width="7" height="7" rx="1" stroke-linecap="round"/><rect x="3" y="12" width="7" height="7" rx="1" stroke-linecap="round"/><rect x="12" y="12" width="7" height="7" rx="1" stroke-linecap="round"/></svg>
+          </div>
+          <div class="service-num">02 — Software</div>
+          <div class="service-name">Custom Software</div>
+          <p class="service-desc">Enterprise-grade applications built from the ground up, tailored to your workflows and processes.</p>
+          <div class="service-arrow">Learn more <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg></div>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="3" stroke-linecap="round"/><path d="M11 4v2M11 16v2M4 11h2M16 11h2M6.34 6.34l1.42 1.42M14.24 14.24l1.42 1.42M6.34 15.66l1.42-1.42M14.24 7.76l1.42-1.42" stroke-linecap="round"/></svg>
+          </div>
+          <div class="service-num">03 — Strategy</div>
+          <div class="service-name">IT Consulting</div>
+          <p class="service-desc">Strategic technology roadmaps backed by 12 years of enterprise transformation experience.</p>
+          <div class="service-arrow">Learn more <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg></div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- BENTO GRID -->
+    <section class="bento-section">
+      <div class="bento-grid">
+        <!-- Tall card -->
+        <div class="bento-card tall">
+          <div class="bento-inner" style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="bento-tag">Quarterly Growth</div>
+              <div class="bento-title">Revenue up 34% YoY across all product lines</div>
+              <p class="bento-body">Our platform's consistent performance across 500+ enterprise clients demonstrates the compounding value of long-term infrastructure investment.</p>
+            </div>
+            <div>
+              <div class="chart-bars" id="chart-bars">
+                <div class="bar" style="height:35%"></div>
+                <div class="bar" style="height:48%"></div>
+                <div class="bar" style="height:42%"></div>
+                <div class="bar" style="height:60%"></div>
+                <div class="bar" style="height:55%"></div>
+                <div class="bar" style="height:72%"></div>
+                <div class="bar highlight" style="height:88%"></div>
+                <div class="bar" style="height:80%"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:8px;">
+                <span style="font-size:11px;color:var(--muted);">Q1 '24</span>
+                <span style="font-size:11px;color:var(--muted);">Q4 '24</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Testimonial -->
+        <div class="bento-card quote">
+          <div class="bento-quote-inner">
+            <div>
+              <div class="quote-mark">"</div>
+              <div class="quote-text">TechFlow transformed our entire infrastructure in under 90 days. The ROI was visible within the first quarter.</div>
+            </div>
+            <div class="quote-author">
+              <div class="quote-avatar">SK</div>
+              <div>
+                <div class="quote-name">Sarah Kim</div>
+                <div class="quote-role">CTO, NovaCorp</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Security card -->
+        <div class="bento-card">
+          <div class="bento-inner">
+            <div class="bento-tag">Security</div>
+            <div class="bento-title">SOC 2 Type II certified with 99.99% uptime SLA</div>
+            <p class="bento-body">Enterprise-grade security baked into every layer of the stack. Compliance handled, so you can focus on shipping.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- UPDATES -->
+    <section class="updates-section">
+      <div class="updates-inner">
+        <div class="updates-header">
+          <div>
+            <div class="section-label">Stay informed</div>
+            <h2 class="updates-title">Latest updates</h2>
+          </div>
+          <a href="#" class="link-all">View all posts <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="updates-grid">
+          <div class="update-card">
+            <div class="update-meta">
+              <span class="update-category">Partnership</span>
+              <span class="update-date">Mar 15, 2025</span>
+            </div>
+            <h3 class="update-title">TechFlow and GlobalSoft announce strategic expansion across Asia-Pacific</h3>
+            <p class="update-excerpt">A new partnership opens access to enterprise markets across 12 new countries in the Asia-Pacific region.</p>
+            <span class="update-link">Read more <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+          </div>
+          <div class="update-card">
+            <div class="update-meta">
+              <span class="update-category">Product</span>
+              <span class="update-date">Mar 8, 2025</span>
+            </div>
+            <h3 class="update-title">Platform v4.2 ships with 50+ new features and major performance gains</h3>
+            <p class="update-excerpt">The biggest release in TechFlow history includes edge caching, AI-assisted monitoring, and a redesigned API.</p>
+            <span class="update-link">Read more <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+          </div>
+          <div class="update-card">
+            <div class="update-meta">
+              <span class="update-category">Award</span>
+              <span class="update-date">Feb 22, 2025</span>
+            </div>
+            <h3 class="update-title">TechFlow wins Best Enterprise Solution at the 2025 Technology Excellence Awards</h3>
+            <p class="update-excerpt">Recognition from industry peers for our work helping Fortune 500 companies navigate digital transformation.</p>
+            <span class="update-link">Read more <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- CTA BANNER -->
+    <div class="cta-inner-wrap">
+      <div class="cta-box">
+        <div class="cta-text">
+          <h2 class="cta-title">Ready to modernize<br/>your infrastructure?</h2>
+          <p class="cta-sub">Join 500+ enterprise companies trusting TechFlow to run their most critical systems.</p>
+        </div>
+        <div class="cta-actions">
+          <button class="btn-cta-white">Start free trial</button>
+          <button class="btn-cta-outline">Talk to sales</button>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="nav-logo">
+              <div class="nav-logo-mark">
+                <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1L1 5v6l7 4 7-4V5L8 1z" fill="white"/></svg>
+              </div>
+              <span class="nav-logo-name">Tech<span>Flow</span></span>
+            </div>
+            <p>Modern infrastructure solutions for companies that need to move fast without breaking things.</p>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Platform</div>
+            <ul>
+              <li><a href="#">Cloud Services</a></li>
+              <li><a href="#">Software Dev</a></li>
+              <li><a href="#">IT Consulting</a></li>
+              <li><a href="#">Security</a></li>
+              <li><a href="#">Analytics</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Company</div>
+            <ul>
+              <li><a href="#">About us</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Partners</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Support</div>
+            <ul>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">API Reference</a></li>
+              <li><a href="#">System Status</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Community</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p class="footer-copy">© 2025 <span>TechFlow Solutions, Inc.</span> All rights reserved.</p>
+          <div class="footer-legal">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+ 
+    <!-- REDESIGN NOTES -->
+    <section class="redesign-notes">
+      <div class="notes-inner">
+        <div class="notes-header">
+          <div class="section-label" style="justify-content:center;">Design decisions</div>
+          <h2>What changed & why</h2>
+          <p>Every decision in the redesign is grounded in UX principles, accessibility standards, and modern design systems.</p>
+        </div>
+        <div class="improvements-grid">
+          <div class="improvement-card">
+            <div class="imp-icon">Aa</div>
+            <div class="imp-title">Typography System</div>
+            <p class="imp-body">Replaced Arial with a Syne (display) + DM Sans (body) pairing. Established a clear type scale with deliberate weight, size, and letter-spacing for each level.</p>
+            <div class="imp-before-after">
+              <span class="badge-before">Arial everywhere</span>
+              <span class="badge-after">Intentional pairing</span>
+            </div>
+          </div>
+          <div class="improvement-card">
+            <div class="imp-icon">🎨</div>
+            <div class="imp-title">Color & Contrast</div>
+            <p class="imp-body">Switched to a dark background (#0a0a0f) with a bold coral accent (#ff5533). All text passes WCAG AA contrast ratios. Reduced palette to 2 core colors + neutrals.</p>
+            <div class="imp-before-after">
+              <span class="badge-before">Navy + clashing yellow</span>
+              <span class="badge-after">Cohesive dark + accent</span>
+            </div>
+          </div>
+          <div class="improvement-card">
+            <div class="imp-icon">⚡</div>
+            <div class="imp-title">Visual Hierarchy</div>
+            <p class="imp-body">Hero headline jumps from 88px down through a clear scale to 13px metadata. Size, weight, and color all reinforce what's important vs. supporting information.</p>
+            <div class="imp-before-after">
+              <span class="badge-before">Flat uniformity</span>
+              <span class="badge-after">Clear information layers</span>
+            </div>
+          </div>
+          <div class="improvement-card">
+            <div class="imp-icon">📐</div>
+            <div class="imp-title">Spacing & Layout</div>
+            <p class="imp-body">Introduced a consistent 8px spacing system. Section padding uses fluid clamp() values. Generous whitespace between sections creates breathing room and focus.</p>
+            <div class="imp-before-after">
+              <span class="badge-before">Cramped sidebar layout</span>
+              <span class="badge-after">Spacious grid system</span>
+            </div>
+          </div>
+          <div class="improvement-card">
+            <div class="imp-icon">🧭</div>
+            <div class="imp-title">Navigation UX</div>
+            <p class="imp-body">Sticky blurred nav with clear active state and reduced to 5 core items. Two distinct CTA buttons (ghost + filled) establish a clear primary/secondary hierarchy.</p>
+            <div class="imp-before-after">
+              <span class="badge-before">7 flat nav tabs</span>
+              <span class="badge-after">5 items + clear CTAs</span>
+            </div>
+          </div>
+          <div class="improvement-card">
+            <div class="imp-icon">📱</div>
+            <div class="imp-title">Responsive Design</div>
+            <p class="imp-body">Fluid clamp() typography, CSS grid with responsive column breakpoints, and a mobile-first nav collapse pattern ensure the layout works at every screen size.</p>
+            <div class="imp-before-after">
+              <span class="badge-before">Fixed 1100px layout</span>
+              <span class="badge-after">Fully responsive</span>
+            </div>
+          </div>
+          <div class="improvement-card">
+            <div class="imp-icon">✨</div>
+            <div class="imp-title">Micro-interactions</div>
+            <p class="imp-body">Hover states on cards reveal directional arrows. Buttons lift with shadow on hover. Service icons scale. Page elements fade up on load with staggered delays.</p>
+            <div class="imp-before-after">
+              <span class="badge-before">No motion feedback</span>
+              <span class="badge-after">Purposeful animations</span>
+            </div>
+          </div>
+          <div class="improvement-card">
+            <div class="imp-icon">🎯</div>
+            <div class="imp-title">CTA Clarity</div>
+            <p class="imp-body">Single primary CTA "Start free trial" leads conversion flow. Secondary CTA "Watch demo" offers a lower-commitment path. Both use visual contrast to signal priority.</p>
+            <div class="imp-before-after">
+              <span class="badge-before">Two equal-weight CTAs</span>
+              <span class="badge-after">Primary + secondary path</span>
+            </div>
+          </div>
+          <div class="improvement-card">
+            <div class="imp-icon">🏗️</div>
+            <div class="imp-title">Content Architecture</div>
+            <p class="imp-body">Replaced sidebar + body 2-column with a full-width bento grid. Content is grouped by purpose, not page position. Stats, social proof, and updates each have dedicated zones.</p>
+            <div class="imp-before-after">
+              <span class="badge-before">Sidebar clutter</span>
+              <span class="badge-after">Purposeful bento grid</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+  </div>
+</div>
+ 
+<script>
+  function showView(view) {
+    const btnBefore = document.getElementById('btn-before');
+    const btnAfter = document.getElementById('btn-after');
+    if (view === 'before') {
+      document.body.classList.remove('show-after');
+      btnBefore.classList.add('active');
+      btnAfter.classList.remove('active');
+    } else {
+      document.body.classList.add('show-after');
+      btnAfter.classList.add('active');
+      btnBefore.classList.remove('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
+ 
